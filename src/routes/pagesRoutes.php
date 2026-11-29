@@ -30,6 +30,7 @@ $router->post('/post/create', [PostController::class, 'createForm']);
 $router->get('/post/{id}', [PostController::class, 'post']);
 $router->get('/post/{id}/edit', [PostController::class, 'editPost']);
 $router->post('/post/{id}/edit', [PostController::class, 'editPostForm']);
+$router->get('/posts', [PostController::class, 'index']);
 
 $router->get('/materials', [MaterialController::class, 'index']);
 $router->get('/materials/create', [MaterialController::class, 'create']);

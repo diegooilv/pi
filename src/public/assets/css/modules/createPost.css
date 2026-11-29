@@ -1,0 +1,15 @@
+.post-field.has-error input,
+.post-field.has-error textarea,
+.post-field.has-error select {
+    border-color: #d92d20;
+}
+
+.post-field.has-error label {
+    color: #d92d20;
+}
+
+.post-field.has-error::after {
+    content: "Campo obrigatório ou inválido";
+    font-size: 0.82rem;
+    color: #d92d20;
+}

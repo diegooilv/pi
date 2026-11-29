@@ -6,6 +6,8 @@ class PostController extends Controller
     private RecaptchaService $recaptchaService;
     private NavigationService $navigationService;
     private PostService $postService;
+    private CategoryModel $categoryModel;
+
     public function __construct()
     {
         $this->authService = new AuthService();
@@ -13,23 +15,21 @@ class PostController extends Controller
         $this->recaptchaService = new RecaptchaService();
         $this->navigationService = new NavigationService();
         $this->postService = new PostService();
+        $this->categoryModel = new CategoryModel();
     }
 
+    public function index(){
+        $page = max(0, (int) ($_GET['page'] ?? 0));
+        $perPage = 10;
+        $totalPages = (int) ceil($this->postService->getNumberOfPosts() / $perPage);
+        $posts = $this->postService->getPosts($perPage, $page * $perPage);
+        $navItems = $this->navigationService->getHeaderItems('home');
+        $this->view('posts', compact('navItems', 'posts', 'page', 'totalPages'));
+    }
     public function create()
     {
         $this->authService->requireLogin();
-        $categories = [
-            ['id' => 1, 'name' => 'Filosofia Antiga'],
-            ['id' => 2, 'name' => 'Filosofia Medieval'],
-            ['id' => 3, 'name' => 'Filosofia Moderna'],
-            ['id' => 4, 'name' => 'Filosofia Contemporânea'],
-            ['id' => 5, 'name' => 'Ética'],
-            ['id' => 6, 'name' => 'Lógica'],
-            ['id' => 7, 'name' => 'Epistemologia'],
-            ['id' => 8, 'name' => 'Estética'],
-            ['id' => 9, 'name' => 'Política'],
-            ['id' => 10, 'name' => 'Metafísica'],
-        ];
+        $categories = $this->categories();
 
         $navItems = $this->navigationService->getHeaderItems('home');
 
@@ -148,5 +148,10 @@ class PostController extends Controller
 
         header('Location: /post/' . $id);
         exit;
+    }
+
+    private function categories()
+    {
+        return $this->categoryModel->findAll();
     }
 }
