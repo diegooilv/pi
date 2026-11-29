@@ -22,7 +22,8 @@ class MaterialController extends Controller
         $totalPages = (int) ceil($this->materialService->getNumberOfMaterials() / $perPage);
         $materials = $this->materialService->getMaterials($perPage, $page * $perPage);
         $navItems = $this->navigationService->getHeaderItems('materials');
-        $this->view('materials', compact('navItems', 'materials', 'page', 'totalPages'));
+        $categories = $this->categories();
+        $this->view('materials', compact('navItems', 'materials', 'page', 'totalPages', 'categories'));
     }
 
     public function create()
@@ -126,7 +127,7 @@ class MaterialController extends Controller
         return $errors;
     }
 
-    private function categories(): array
+    private function categories()
     {
         return $this->categoryModel->findAll();
     }

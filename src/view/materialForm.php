@@ -9,7 +9,7 @@ $action = $isEdit ? '/material/' . (int) $material['id'] . '/edit' : '/material/
         <?php if (!empty($errors)): ?>
             <div class="create-post__errors">
                 <ul>
-                        <?php foreach ($errors as $error): ?>
+                    <?php foreach ($errors as $error): ?>
                         <li><?= htmlspecialchars($error) ?></li><?php endforeach; ?>
                 </ul>
             </div>
@@ -24,7 +24,7 @@ $action = $isEdit ? '/material/' . (int) $material['id'] . '/edit' : '/material/
                     required><?= htmlspecialchars($values['description'] ?? '') ?></textarea></div>
             <div class="post-field"><label for="type">Tipo</label><select id="type" name="type" required>
                     <option value="" disabled <?= empty($values['type']) ? 'selected' : '' ?>>Selecione um tipo</option>
-                        <?php foreach (['pdf' => 'PDF', 'link' => 'Link', 'book' => 'Livro'] as $value => $label): ?>
+                    <?php foreach (['pdf' => 'PDF', 'link' => 'Link', 'book' => 'Livro'] as $value => $label): ?>
                         <option value="<?= $value ?>" <?= ($values['type'] ?? '') === $value ? 'selected' : '' ?>><?= $label ?>
                         </option><?php endforeach; ?>
                 </select></div>
@@ -40,9 +40,9 @@ $action = $isEdit ? '/material/' . (int) $material['id'] . '/edit' : '/material/
                     name="category_id" required>
                     <option value="" disabled <?= empty($values['category_id']) ? 'selected' : '' ?>>Selecione uma
                         categoria</option>
-                        <?php foreach ($categories as $category): ?>
+                    <?php foreach ($categories as $category): ?>
                         <option value="<?= $category['id'] ?>" <?= (string) ($values['category_id'] ?? '') === (string) $category['id'] ? 'selected' : '' ?>><?= htmlspecialchars($category['name']) ?></option>
-                    
+
                     <?php endforeach; ?>
                 </select></div>
             <button type="submit" id="materialSubmitBtn"
