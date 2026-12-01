@@ -12,14 +12,11 @@ $router->post('/login', [LoginController::class, 'loginForm']);
 $router->get('/about', [AboutController::class, 'index']);
 
 $router->get('/ia', [ChatBotController::class, 'index']);
-$router->post('/ia', [ChatBotController::class, 'perguntar']);
-
-$router->post('/auth/check', [AuthController::class, 'check']);
+$router->post('/ia', [ChatBotController::class, 'form']);
 
 $router->get('/user/{username}', [UserPageController::class, 'index']);
 
 $router->get('/philosophers', [Philosophers::class, 'philosophers']);
-
 $router->get('/philosophers/{name}', [Philosophers::class, 'philosophersProfile']);
 
 $router->get('/contact', [ContactController::class, 'index']);
@@ -45,5 +42,8 @@ $router->get('/profile', [ProfileController::class, 'index']);
 $router->get('/logout', [LogoutController::class, 'index']);
 
 $router->get('/dashboard', [DashboardController::class, 'index']);
+$router->get('/admin', [DashboardController::class, 'admin']);
+$router->get('/admin/{section}', [DashboardController::class, 'adminSection']);
+$router->post('/admin/action', [DashboardController::class, 'adminAction']);
 
 return $router;

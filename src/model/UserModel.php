@@ -62,6 +62,42 @@ class UserModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function findForAdmin(int $limit, int $offset)
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT id, name, username, role, active, created_at
+             FROM users
+             ORDER BY created_at DESC
+             LIMIT ? OFFSET ?'
+        );
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->bindValue(2, $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function countForAdmin(): int
+    {
+        return (int) $this->pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
+    }
+
+    public function setUserActiveFromAdmin(int $id, bool $active): bool
+    {
+        if ($active) {
+            $stmt = $this->pdo->prepare(
+                "UPDATE users SET active = 1, disabled_at = NULL WHERE id = ? AND role = 'user' AND active = 0"
+            );
+        } else {
+            $stmt = $this->pdo->prepare(
+                "UPDATE users SET active = 0, disabled_at = NOW() WHERE id = ? AND role = 'user' AND active = 1"
+            );
+        }
+        $stmt->execute([$id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
     public function update($id, $data)
     {
         $allowedColumns = ['name', 'username', 'email', 'password_hash', 'bio', 'image_url'];

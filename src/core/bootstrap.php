@@ -22,6 +22,7 @@ require_once __DIR__ . '/../model/ResetTokenModel.php';
 require_once __DIR__ . '/../model/SessionTokenModel.php';
 require_once __DIR__ . '/../model/UserModel.php';
 require_once __DIR__ . '/../model/MaterialModel.php';
+require_once __DIR__ . '/../model/ReportModel.php';
 
 // ModelView
 require_once __DIR__ . '/../viewmodels/PostViewModel.php';

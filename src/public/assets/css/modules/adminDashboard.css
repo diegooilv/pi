@@ -1,0 +1,180 @@
+.admin-dashboard__intro {
+    margin-bottom: 2rem;
+}
+
+.admin-dashboard__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(213, 162, 93, 0.2);
+}
+
+.admin-dashboard__tabs a {
+    padding: 0.65rem 0.25rem;
+    border-bottom: 2px solid transparent;
+    color: var(--text);
+    font-family: var(--font-alt);
+    font-size: 1.05rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-dashboard__tabs a:hover,
+.admin-dashboard__tabs a[aria-current="page"] {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.admin-dashboard .dashboard-section__header > span {
+    color: var(--accent);
+    font-family: var(--font-alt);
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.admin-dashboard__overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.admin-dashboard__card {
+    display: flex;
+    min-height: 120px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.admin-dashboard__card:hover .dashboard-list__title {
+    color: var(--accent);
+}
+
+.admin-dashboard__notice {
+    margin: -1rem 0 2rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(91, 190, 138, 0.35);
+    border-radius: 10px;
+    color: #a4e0bb;
+    background: rgba(91, 190, 138, 0.08);
+    font-family: var(--font-alt);
+}
+
+.admin-dashboard__item {
+    padding: 1.1rem 1.25rem;
+}
+
+.admin-dashboard__item-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.admin-dashboard__item-heading h2,
+.admin-dashboard__item-heading h3 {
+    min-width: 0;
+    margin: 0;
+}
+
+.admin-dashboard__item-heading h2 a,
+.admin-dashboard__item-heading h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.admin-dashboard__item-heading h2 a:hover,
+.admin-dashboard__item-heading h3 a:hover {
+    color: var(--accent);
+}
+
+.admin-dashboard__badge {
+    flex-shrink: 0;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid rgba(213, 162, 93, 0.4);
+    border-radius: 999px;
+    color: var(--accent);
+    font-family: var(--font-alt);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-dashboard__reason {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.admin-dashboard__meta {
+    margin: 0;
+}
+
+.admin-dashboard__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+}
+
+.admin-dashboard__action-form {
+    margin: 0;
+}
+
+.admin-dashboard__action {
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(213, 162, 93, 0.45);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--font-alt);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-dashboard__action:hover {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.admin-dashboard__action--danger {
+    border-color: rgba(255, 107, 107, 0.55);
+    color: #ff8a8a;
+}
+
+.admin-dashboard__action--danger:hover {
+    border-color: #ff6b6b;
+    background: #ff6b6b;
+    color: #fff;
+}
+
+.admin-dashboard__pagination {
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.admin-dashboard__pagination span {
+    color: var(--text);
+    font-family: var(--font-alt);
+    opacity: 0.75;
+}
+
+@media (max-width: 560px) {
+    .admin-dashboard__tabs {
+        gap: 0.15rem 0.6rem;
+    }
+
+    .admin-dashboard__tabs a {
+        font-size: 0.95rem;
+    }
+
+    .admin-dashboard__item-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+}

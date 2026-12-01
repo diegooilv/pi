@@ -74,10 +74,13 @@ class NavigationService
 
         'admin' => [
             'home' => [
+                'Início' => '/',
                 'Dashboard' => '/admin',
-                'Usuários' => '/admin/users',
                 'Posts' => '/admin/posts',
                 'Materiais' => '/admin/materials',
+                'Usuários' => '/admin/users',
+                'Denúncias' => '/admin/reports',
+                'Sair' => '/logout',
             ],
             'moderation' => [
                 'Voltar' => '/admin',
@@ -88,7 +91,9 @@ class NavigationService
     public function getHeaderItems($page)
     {
         $logged = isset($_SESSION['auth']);
-        $group = $logged ? 'user' : 'guest';
+        $group = !$logged ? 'guest' : (
+            ($_SESSION['auth']['role'] ?? null) === 'admin' ? 'admin' : 'user'
+        );
 
         return self::MENUS[$group][$page] ?? [];
     }

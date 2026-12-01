@@ -143,7 +143,49 @@ class MaterialModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function count(): int
+    public function findForAdmin($limit, $offset)
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT materials.id, materials.title, materials.type, materials.created_at, materials.deleted_at,
+                    users.username AS author_username
+             FROM materials
+             INNER JOIN users ON users.id = materials.author_id
+             ORDER BY materials.created_at DESC
+             LIMIT ? OFFSET ?'
+        );
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->bindValue(2, $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function countForAdmin()
+    {
+        return (int) $this->pdo->query('SELECT COUNT(*) FROM materials')->fetchColumn();
+    }
+
+    public function softDelete($id)
+    {
+        $stmt = $this->pdo->prepare(
+            'UPDATE materials SET deleted_at = NOW() WHERE id = ? AND deleted_at IS NULL'
+        );
+        $stmt->execute([$id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function restore($id)
+    {
+        $stmt = $this->pdo->prepare(
+            'UPDATE materials SET deleted_at = NULL WHERE id = ? AND deleted_at IS NOT NULL'
+        );
+        $stmt->execute([$id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function count()
     {
         $stmt = $this->pdo->query('SELECT COUNT(*) FROM materials WHERE deleted_at IS NULL');
         return (int) $stmt->fetchColumn();

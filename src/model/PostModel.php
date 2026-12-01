@@ -29,7 +29,7 @@ class PostModel
         return $this->pdo->lastInsertId();
     }
 
-    public function findById(int $id)
+    public function findById($id)
     {
         $sql = "
     SELECT 
@@ -120,6 +120,28 @@ class PostModel
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findForAdmin($limit, $offset)
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT posts.id, posts.title, posts.status, posts.created_at, posts.deleted_at,
+                    users.username AS author_username
+             FROM posts
+             INNER JOIN users ON users.id = posts.author_id
+             ORDER BY posts.created_at DESC
+             LIMIT ? OFFSET ?'
+        );
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->bindValue(2, $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function countForAdmin(): int
+    {
+        return (int) $this->pdo->query('SELECT COUNT(*) FROM posts')->fetchColumn();
     }
 
     public function update($id, $data)
