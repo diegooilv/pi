@@ -4,26 +4,34 @@ class HomeController extends Controller
 {
     private NavigationService $navigationService;
     private PostService $postService;
+    private MaterialService $materialService;
 
     public function __construct()
     {
         $this->navigationService = new NavigationService();
         $this->postService = new PostService();
+        $this->materialService = new MaterialService();
     }
+
     public function index()
     {
-        $page = isset($_GET['page']) ? (int) $_GET['page'] : 0;
-
-        $postsPerPage = 10;
-        $offset = $page * $postsPerPage;
+        $page = max(0, (int) ($_GET['page'] ?? 0));
+        $materialsPage = max(0, (int) ($_GET['materials_page'] ?? 0));
+        $perPage = 5;
 
         $postsNumber = $this->postService->getNumberOfPosts();
-        $totalPages = (int) ceil($postsNumber / $postsPerPage);
+        $materialsNumber = $this->materialService->getNumberOfMaterials();
+        $totalPages = (int) ceil($postsNumber / $perPage);
+        $materialsTotalPages = (int) ceil($materialsNumber / $perPage);
+
+        $page = $totalPages > 0 ? min($page, $totalPages - 1) : 0;
+        $materialsPage = $materialsTotalPages > 0
+            ? min($materialsPage, $materialsTotalPages - 1)
+            : 0;
 
         $navItems = $this->navigationService->getHeaderItems('home');
-        $posts = $this->postService->getPosts($postsPerPage, $offset);
-
-        $materials = [];
+        $posts = $this->postService->getPosts($perPage, $page * $perPage);
+        $materials = $this->materialService->getMaterials($perPage, $materialsPage * $perPage);
 
         $this->view(
             'home',
@@ -31,9 +39,10 @@ class HomeController extends Controller
                 'navItems',
                 'posts',
                 'materials',
-                'postsNumber',
                 'page',
-                'totalPages'
+                'totalPages',
+                'materialsPage',
+                'materialsTotalPages'
             )
         );
     }
