@@ -21,4 +21,6 @@ RUN pecl install redis \
 
 COPY src/ /var/www/html/
 
+COPY docker/php/php.ini /usr/local/etc/php/conf.d/production.ini
+
 RUN chown -R www-data:www-data /var/www/html

@@ -4,12 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: noesis_php
-    restart: unless-stopped
+    restart: always
     expose:
       - "80"
     volumes:
       - ./src:/var/www/html
       - /var/www/html/vendor
+      - ./docker/php/php.ini:/usr/local/etc/php/conf.d/production.ini:ro
     depends_on:
       db:
         condition: service_healthy
@@ -21,6 +22,8 @@ services:
       DB_NAME: noesis
       DB_USER: ${DB_USER}
       DB_PASS: ${DB_PASS}
+      INITIAL_USER_PASSWORD: ${INITIAL_USER_PASSWORD}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD}
       MAIL_HOST: ${MAIL_HOST}
       MAIL_PORT: ${MAIL_PORT}
       MAIL_USER: ${MAIL_USER}
@@ -50,7 +53,7 @@ services:
   db:
     image: mysql:8.4
     container_name: noesis_db
-    restart: unless-stopped
+    restart: always
     environment:
       MYSQL_DATABASE: noesis
       MYSQL_USER: ${DB_USER}
@@ -80,7 +83,7 @@ services:
   redis:
     image: redis:8-alpine
     container_name: noesis_redis
-    restart: unless-stopped
+    restart: always
     command: redis-server --loglevel warning
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -99,7 +102,7 @@ services:
   phpmyadmin:
     image: phpmyadmin:latest
     container_name: noesis_phpmyadmin
-    restart: unless-stopped
+    restart: always
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
@@ -124,7 +127,7 @@ services:
   nginx:
     image: nginx:alpine
     container_name: noesis_nginx
-    restart: unless-stopped
+    restart: always
     ports:
       - "8080:80"
       - "8081:81"
@@ -154,7 +157,7 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     container_name: mailpit
-    restart: unless-stopped
+    restart: always
     environment:
       MP_SMTP_AUTH: "${MAIL_USER}:${MAIL_PASS}"
       MP_SMTP_AUTH_ALLOW_INSECURE: "true"
