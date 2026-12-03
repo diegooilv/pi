@@ -27,6 +27,12 @@ class SignupController extends Controller
             return;
         }
 
+        if ($this->authService->isEmailRegistered($email)) {
+            $_SESSION['signup_error'] = 'Este e-mail já está cadastrado. Faça login ou use outro e-mail.';
+            header('Location: /signup');
+            exit;
+        }
+
         if (!$this->recaptchaService->verify($token)) {
             header('Location: /signup');
             exit;
@@ -70,6 +76,8 @@ class SignupController extends Controller
     public function signup()
     {
         $navItems = $this->navigationService->getHeaderItems('signup');
-        $this->view('signup', compact('navItems'));
+        $signupError = $_SESSION['signup_error'] ?? null;
+        unset($_SESSION['signup_error']);
+        $this->view('signup', compact('navItems', 'signupError'));
     }
 }

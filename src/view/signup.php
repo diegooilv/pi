@@ -14,6 +14,11 @@
     <?= renderHeader($navItems) ?>
     <main class="signup">
         <h2>Cadastro</h2>
+        <?php if (!empty($signupError)): ?>
+            <div class="signup__error" role="alert">
+                <?= htmlspecialchars($signupError, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
         <form id="signupForm" class="signup__form" action="/signup" method="POST" enctype="multipart/form-data"
             novalidate>
             <input type="hidden" name="csrf" value="<?= CsrfService::token() ?>">
