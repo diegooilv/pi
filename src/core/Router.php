@@ -32,8 +32,7 @@ class Router
             return;
         }
 
-        http_response_code(500);
-        exit('Rota configurada incorretamente.');
+        throw new RuntimeException('Rota configurada incorretamente.');
     }
     public function run(): void
     {
