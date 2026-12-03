@@ -25,13 +25,14 @@ class ReportController extends Controller
     public function post($id)
     {
         $this->authService->requireLogin();
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('report');
 
         $type = 'post';
 
         $post = $this->reportService->getPost($id);
         if (!$post) {
             http_response_code(404);
+            $navItems = $this->navigationService->getHeaderItems('error');
             $this->view('404', compact('navItems'));
             return;
         }
@@ -49,12 +50,13 @@ class ReportController extends Controller
     public function user($username)
     {
         $this->authService->requireLogin();
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('report');
 
         $type = 'user';
         $user = $this->userService->getUserByUsername($username);
         if (!$user) {
             http_response_code(404);
+            $navItems = $this->navigationService->getHeaderItems('error');
             $this->view('404', compact('navItems'));
             return;
         }

@@ -14,24 +14,21 @@ class ChatBotController extends Controller
 
     public function index(): void
     {
+        $navItems = $this->navigationService->getHeaderItems('chatbot');
         $this->view('ia', [
-            'navItems' => [
-                'Início' => '/',
-                'Sobre' => '/about',
-                'Entrar' => '/login',
-            ],
+            'navItems' => $navItems,
             'pergunta' => null,
             'resposta' => null,
         ]);
     }
 
-    public function perguntar(): void
+    public function form(): void
     {
         CsrfService::check();
         $pergunta = trim($_POST['prompt'] ?? '');
 
         if (empty($pergunta)) {
-            header('Location: /noesis');
+            header('Location: /ia');
             exit;
         }
 
@@ -43,7 +40,7 @@ class ChatBotController extends Controller
         ]);
         $resposta = $this->service->getContent($chat);
 
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('chatbot');
         $this->view('ia', [
             'navItems' => $navItems,
             'pergunta' => $pergunta,

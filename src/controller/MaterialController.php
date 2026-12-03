@@ -29,7 +29,7 @@ class MaterialController extends Controller
     public function create()
     {
         $this->authService->requireLogin();
-        $navItems = $this->navigationService->getHeaderItems('materials');
+        $navItems = $this->navigationService->getHeaderItems('material_form');
         $categories = $this->categories();
         $errors = $_SESSION['material_errors'] ?? [];
         $old = $_SESSION['material_old'] ?? [];
@@ -58,10 +58,11 @@ class MaterialController extends Controller
         $material = $this->materialService->getMaterialById((int) $id);
         if (!$material) {
             http_response_code(404);
-            $this->view('404');
+            $navItems = $this->navigationService->getHeaderItems('error');
+            $this->view('404', compact('navItems'));
             return;
         }
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('material');
         $this->view('showMaterial', compact('navItems', 'material'));
     }
 
@@ -70,7 +71,7 @@ class MaterialController extends Controller
         $this->authService->requireLogin();
         $material = $this->authorizedMaterial((int) $id);
         if (!$material) return;
-        $navItems = $this->navigationService->getHeaderItems('materials');
+        $navItems = $this->navigationService->getHeaderItems('material_form');
         $categories = $this->categories();
         $errors = $_SESSION['material_errors'] ?? [];
         $old = $_SESSION['material_old'] ?? [];
@@ -101,7 +102,8 @@ class MaterialController extends Controller
         $material = $this->materialService->getMaterialById($id);
         if (!$material) {
             http_response_code(404);
-            $this->view('404');
+            $navItems = $this->navigationService->getHeaderItems('error');
+            $this->view('404', compact('navItems'));
             return null;
         }
         if ((int) $material['author_id'] !== (int) $_SESSION['auth']['id'] && !$this->authService->isAdmin()) {

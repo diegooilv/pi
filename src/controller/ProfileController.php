@@ -13,11 +13,12 @@ class ProfileController extends Controller
     public function index()
     {
         $this->authService->requireLogin();
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('profile');
         $id =  $_SESSION['auth']['id'] ?? null;
         $user = $this->userService->getUserById($id);
 
         if (!$user) {
+            $navItems = $this->navigationService->getHeaderItems('error');
             $this->view('404', compact('navItems'));
             return;
         }

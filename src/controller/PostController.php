@@ -23,7 +23,7 @@ class PostController extends Controller
         $perPage = 10;
         $totalPages = (int) ceil($this->postService->getNumberOfPosts() / $perPage);
         $posts = $this->postService->getPosts($perPage, $page * $perPage);
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('posts');
         $this->view('posts', compact('navItems', 'posts', 'page', 'totalPages'));
     }
     public function create()
@@ -31,7 +31,7 @@ class PostController extends Controller
         $this->authService->requireLogin();
         $categories = $this->categories();
 
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('post_form');
 
         $errors = $_SESSION['errors'] ?? [];
         $old = $_SESSION['old'] ?? [];
@@ -86,10 +86,11 @@ class PostController extends Controller
         $this->authService->requireLogin();
         $post = $this->postService->getPostById($id);
         if (!$post) {
-            $this->view('404');
+            $navItems = $this->navigationService->getHeaderItems('error');
+            $this->view('404', compact('navItems'));
             return;
         }
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('post');
         $this->view('showPost', compact('navItems', 'post'));
     }
 
@@ -98,14 +99,15 @@ class PostController extends Controller
         $this->authService->requireLogin();
         $post = $this->postService->getPostById($id);
         if (!$post) {
-            $this->view('404');
+            $navItems = $this->navigationService->getHeaderItems('error');
+            $this->view('404', compact('navItems'));
             return;
         }
         if ($post['author_id'] !== $_SESSION['auth']['id'] && !$this->authService->isAdmin()) {
             $this->view('403');
             return;
         }
-        $navItems = $this->navigationService->getHeaderItems('home');
+        $navItems = $this->navigationService->getHeaderItems('post_form');
         $errors = $_SESSION['errors'] ?? [];
         unset($_SESSION['errors']);
         $this->view('editPost', compact('navItems', 'post', 'errors'));
@@ -117,7 +119,8 @@ class PostController extends Controller
         $this->authService->requireLogin();
         $post = $this->postService->getPostById($id);
         if (!$post) {
-            $this->view('404');
+            $navItems = $this->navigationService->getHeaderItems('error');
+            $this->view('404', compact('navItems'));
             return;
         }
         if ($post['author_id'] !== $_SESSION['auth']['id'] && !$this->authService->isAdmin()) {
