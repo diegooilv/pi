@@ -75,6 +75,34 @@ class ReportModel
         return (int) $stmt->fetchColumn();
     }
 
+    public function createReport($type, $userId, $contentId, $reason)
+    {
+        $tables = [
+            'post' => ['reports_posts', 'post_id'],
+            'material' => ['reports_materials', 'material_id'],
+        ];
+        if (!isset($tables[$type])) {
+            throw new InvalidArgumentException('Invalid report type.');
+        }
+
+        [$table, $contentColumn] = $tables[$type];
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO {$table} (user_id, {$contentColumn}, reason) VALUES (?, ?, ?)"
+        );
+
+        try {
+            $stmt->execute([$userId, $contentId, $reason]);
+        } catch (PDOException $e) {
+            if ((int) ($e->errorInfo[1] ?? 0) === 1062) {
+                return false;
+            }
+
+            throw $e;
+        }
+
+        return true;
+    }
+
     public function dismissReport($type, $reportId)
     {
         $tables = [

@@ -84,10 +84,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
+    width: auto;
+    min-width: 42px;
     height: 42px;
+    padding: 0 12px;
     border-radius: 12px;
     background: rgba(255, 107, 107, 0.08);
+    color: var(--text);
+    text-decoration: none;
     transition: all .25s ease;
 }
 
@@ -148,6 +152,32 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.report-notice {
+    max-width: 900px;
+    margin: 24px auto 0;
+    padding: 14px 18px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.report-notice--success {
+    border-color: rgba(67, 160, 71, .45);
+    background: rgba(67, 160, 71, .12);
+    color: #a5e6a8;
+}
+
+.report-notice--error {
+    border-color: rgba(220, 53, 69, .45);
+    background: rgba(220, 53, 69, .12);
+    color: #ff9aa2;
+}
+
+.report-unavailable {
+    margin: 0 20px 20px;
+    padding: 0 20px;
+    opacity: .8;
+}
+
 .report-form-label {
     display: block;
     margin-bottom: 8px;
@@ -169,6 +199,12 @@
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
+}
+
+.report-textarea {
+    display: block;
+    min-height: 120px;
+    resize: vertical;
 }
 
 .report-input::placeholder {
@@ -250,6 +286,10 @@
     .report-form {
         margin: 0 16px 16px;
         padding: 16px;
+    }
+
+    .report-notice {
+        margin: 16px;
     }
 
     .report-footer {
