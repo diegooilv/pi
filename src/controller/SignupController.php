@@ -17,14 +17,41 @@ class SignupController extends Controller
     public function signupForm()
     {
         CsrfService::check();
-        $name = $_POST['name'] ?? '';
-        $username = $_POST['username'] ?? '';
-        $email = $_POST['email'] ?? '';
-        $bio = $_POST['bio'] ?? '';
-        $token = $_POST['g-recaptcha-response'] ?? '';
+        $nameInput = $_POST['name'] ?? '';
+        $name = is_string($nameInput) ? trim($nameInput) : '';
+        $usernameInput = $_POST['username'] ?? '';
+        $username = is_string($usernameInput) ? trim($usernameInput) : '';
+        $emailInput = $_POST['email'] ?? '';
+        $email = is_string($emailInput) ? trim($emailInput) : '';
+        $bioInput = $_POST['bio'] ?? '';
+        $bio = is_string($bioInput) ? trim($bioInput) : '';
+        $passwordInput = $_POST['password'] ?? '';
+        $password = is_string($passwordInput) ? $passwordInput : '';
+        $tokenInput = $_POST['g-recaptcha-response'] ?? '';
+        $token = is_string($tokenInput) ? $tokenInput : '';
 
-        if (empty($name) || empty($username) || empty($email) || empty($_POST['password'])) {
-            return;
+        if ($name === '' || $username === '' || $email === '' || $password === '') {
+            $_SESSION['signup_error'] = 'Preencha todos os campos obrigatórios.';
+            header('Location: /signup');
+            exit;
+        }
+
+        if (preg_match('/\A[A-Za-z0-9_]{1,50}\z/', $username) !== 1) {
+            $_SESSION['signup_error'] = 'O @ deve ter até 50 caracteres e conter apenas letras, números ou _.';
+            header('Location: /signup');
+            exit;
+        }
+
+        if (mb_strlen($bio, 'UTF-8') > 300) {
+            $_SESSION['signup_error'] = 'A bio pode ter no máximo 300 caracteres.';
+            header('Location: /signup');
+            exit;
+        }
+
+        if ($this->authService->isUsernameRegistered($username)) {
+            $_SESSION['signup_error'] = 'Este @ já está em uso. Escolha outro.';
+            header('Location: /signup');
+            exit;
         }
 
         if ($this->authService->isEmailRegistered($email)) {
@@ -58,16 +85,26 @@ class SignupController extends Controller
             $image_url = $this->cloudinaryService->upload($image['tmp_name']);
         }
 
-        $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-        $created = $this->authService->signup(
-            $name,
-            $username,
-            $email,
-            $password_hash,
-            $bio,
-            $image_url
-        );
+        try {
+            $created = $this->authService->signup(
+                $name,
+                $username,
+                $email,
+                $password_hash,
+                $bio,
+                $image_url
+            );
+        } catch (PDOException $e) {
+            if ((int) ($e->errorInfo[1] ?? 0) !== 1062) {
+                throw $e;
+            }
+
+            $_SESSION['signup_error'] = 'Este @ ou e-mail já está cadastrado. Escolha outro.';
+            header('Location: /signup');
+            exit;
+        }
 
         header('Location: ' . ($created ? '/profile' : '/signup'));
         exit;

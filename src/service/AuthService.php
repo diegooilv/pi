@@ -16,10 +16,10 @@ class AuthService
         return $this->userModel->findByEmail($email) !== false;
     }
 
-    public function isUsernameRegistred($username)
+    public function isUsernameRegistered($username, ?int $exceptUserId = null): bool
     {
-        return $this->userModel->findByUsername($username);
-
+        $user = $this->userModel->findByUsername($username);
+        return $user !== false && ($exceptUserId === null || (int) $user['id'] !== $exceptUserId);
     }
 
     public function requireLogin()
@@ -58,19 +58,14 @@ class AuthService
 
     public function signup($name, $username, $email, $password_hash, $bio, $image_url)
     {
-        try {
+        $id = $this->userModel->create($name, $username, $email, $password_hash, $bio, $image_url);
+        session_regenerate_id(true);
+        $_SESSION['auth'] = [
+            'id' => $id,
+            'role' => 'user'
+        ];
 
-            $id = $this->userModel->create($name, $username, $email, $password_hash, $bio, $image_url);
-            session_regenerate_id(true);
-            $_SESSION['auth'] = [
-                'id' => $id,
-                'role' => 'user'
-            ];
-            return true;
-        } catch (PDOException $e) {
-            return false;
-        }
-
+        return true;
     }
 
     public function logout()

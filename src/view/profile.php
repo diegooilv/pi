@@ -45,8 +45,16 @@ $name = $u['name'] ?? $u['username'] ?? 'Usuário';
                 <?php if (has($u, 'email')): ?>
                     <p class="user-profile__email"><?= e($u['email']) ?></p>
                 <?php endif; ?>
+
+                <div class="user-profile__actions">
+                    <a class="user-profile__edit-button" href="/profile/edit">Editar perfil</a>
+                </div>
             </div>
         </header>
+
+        <?php if (!empty($success)): ?>
+            <p class="user-profile__notice" role="status"><?= e($success) ?></p>
+        <?php endif; ?>
 
         <?php if (has($u, 'bio')): ?>
             <section class="user-profile__section">

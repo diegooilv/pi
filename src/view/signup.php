@@ -29,9 +29,10 @@
             </div>
 
             <div class="signup__field">
-                <label for="username">Usuário</label>
+                <label for="username">Usuário (@)</label>
                 <input type="text" id="username" name="username" required autocomplete="username"
-                    pattern="[a-zA-Z0-9_]+" />
+                    pattern="[a-zA-Z0-9_]{1,50}" maxlength="50" />
+                <small>Use letras, números ou _, sem digitar o @.</small>
             </div>
 
             <div class="signup__field">

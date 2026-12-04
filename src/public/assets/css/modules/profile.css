@@ -60,6 +60,44 @@
     word-break: break-word;
 }
 
+.user-profile__actions {
+    margin-top: .75rem;
+}
+
+.user-profile__edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .55rem 1rem;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    color: var(--primary);
+    font-family: var(--font-alt);
+    font-weight: 600;
+    transition: background .2s ease;
+}
+
+.user-profile__edit-button:hover {
+    background: var(--accent-hover);
+}
+
+.user-profile__edit-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.profile-edit__submit-button {
+    margin-bottom: 20px !important;
+}
+
+.user-profile__notice {
+    padding: .75rem 1rem;
+    border: 1px solid rgba(46, 160, 67, .4);
+    border-radius: 4px;
+    color: #a4e0ac;
+}
+
 .user-profile__section {
     margin-bottom: 2rem;
 }
@@ -95,6 +133,10 @@
     .user-profile__hero {
         flex-direction: column;
         text-align: center;
+    }
+
+    .user-profile__heading {
+        align-items: center;
     }
 
     .user-profile__avatar {

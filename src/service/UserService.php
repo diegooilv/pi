@@ -19,4 +19,9 @@ class UserService
         $user = $this->userModel->findById($id);
         return $user;
     }
+
+    public function updateProfile(int $id, array $data): bool
+    {
+        return $this->userModel->update($id, $data);
+    }
 }

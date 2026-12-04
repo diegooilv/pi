@@ -38,6 +38,8 @@ $router->get('/material/{id}', [MaterialController::class, 'material']);
 $router->get('/material/{id}/edit', [MaterialController::class, 'edit']);
 $router->post('/material/{id}/edit', [MaterialController::class, 'editForm']);
 
+$router->get('/profile/edit', [ProfileController::class, 'edit']);
+$router->post('/profile/edit', [ProfileController::class, 'editForm']);
 $router->get('/profile', [ProfileController::class, 'index']);
 
 $router->get('/logout', [LogoutController::class, 'index']);
