@@ -128,6 +128,29 @@ class DashboardController extends Controller
         exit;
     }
 
+    public function adminAiAction(): void
+    {
+        $this->requireAdmin();
+        CsrfService::check();
+
+        $enabled = $_POST['enabled'] ?? null;
+        if (!in_array($enabled, ['0', '1'], true)) {
+            http_response_code(400);
+            exit('Estado da IA inválido.');
+        }
+
+        if (!(new RedisService())->setAiEnabled($enabled === '1')) {
+            http_response_code(500);
+            exit('Não foi possível atualizar o estado da IA.');
+        }
+
+        $_SESSION['admin_notice'] = $enabled === '1'
+            ? 'Assistente de IA habilitado.'
+            : 'Assistente de IA desabilitado.';
+        header('Location: /admin');
+        exit;
+    }
+
     private function renderAdminPage(string $section): void
     {
         $this->requireAdmin();
@@ -170,6 +193,9 @@ class DashboardController extends Controller
         $user = $userModel->findById($_SESSION['auth']['id']);
         $notice = $_SESSION['admin_notice'] ?? null;
         unset($_SESSION['admin_notice']);
+        $aiEnabled = $section === 'overview'
+            ? (new RedisService())->isAiEnabled()
+            : null;
         $totalPages = $section === 'reports'
             ? (int) ceil(max($postReportTotal, $materialReportTotal) / $pageSize)
             : (int) ceil($totalItems / $pageSize);
@@ -186,7 +212,8 @@ class DashboardController extends Controller
             'materialReports',
             'postReportTotal',
             'materialReportTotal',
-            'notice'
+            'notice',
+            'aiEnabled'
         ));
     }
 

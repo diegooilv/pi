@@ -26,22 +26,22 @@
                 </p>
             </div>
 
-            <?php if (!empty($resposta)): ?>
+            <?php if (!empty($answer)): ?>
                 <div class="noesis-ia__message noesis-ia__message--user">
-                    <p class="noesis-ia"><?= htmlspecialchars($pergunta) ?></p>
+                    <p class="noesis-ia"><?= htmlspecialchars($question) ?></p>
                 </div>
                 <div class="noesis-ia__message noesis-ia__message--noesis">
                     <div class="noesis-ia__avatar noesis-ia__avatar--small"><img src='/assets/noesis.png'
                             alt='Logo do Site'>
                     </div>
                     <div class="noesis-ia__response">
-                        <?= nl2br(htmlspecialchars($resposta, ENT_QUOTES, 'UTF-8')) ?>
+                        <?= nl2br(htmlspecialchars($answer, ENT_QUOTES, 'UTF-8')) ?>
                     </div>
                 </div>
             <?php endif ?>
         </div>
 
-        <?php if (!empty($resposta)): ?>
+        <?php if (!empty($answer)): ?>
             <div class="noesis-ia__disclaimer">
                 <svg class="noesis-ia__disclaimer-icon" viewBox="0 0 24 24" fill="none">
                     <path d="M12 8v4m0 4h.01M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10Z"
@@ -59,7 +59,7 @@
 
         <form class="noesis-ia__form" action="/ia" method="POST" id="noesis-ia-form">
             <input class="noesis-ia__input" type="text" name="prompt" id="prompt"
-                placeholder="<?= !empty($resposta) ? 'Continue a conversa...' : 'Digite sua pergunta filosófica...' ?>"
+                placeholder="<?= !empty($answer) ? 'Continue a conversa...' : 'Digite sua pergunta filosófica...' ?>"
                 autocomplete="off" required>
 
             <button class="noesis-ia__button" type="submit" aria-label="Enviar pergunta">

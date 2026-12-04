@@ -17,17 +17,17 @@ class ChatBotController extends Controller
         $navItems = $this->navigationService->getHeaderItems('chatbot');
         $this->view('ia', [
             'navItems' => $navItems,
-            'pergunta' => null,
-            'resposta' => null,
+            'question' => null,
+            'answer' => null,
         ]);
     }
 
     public function form(): void
     {
         CsrfService::check();
-        $pergunta = trim($_POST['prompt'] ?? '');
+        $question = trim($_POST['prompt'] ?? '');
 
-        if (empty($pergunta)) {
+        if (empty($question)) {
             header('Location: /ia');
             exit;
         }
@@ -35,16 +35,16 @@ class ChatBotController extends Controller
         $chat = $this->service->chat([
             [
                 'role' => 'user',
-                'content' => $pergunta
+                'content' => $question
             ]
         ]);
-        $resposta = $this->service->getContent($chat);
+        $answer = $this->service->getContent($chat);
 
         $navItems = $this->navigationService->getHeaderItems('chatbot');
         $this->view('ia', [
             'navItems' => $navItems,
-            'pergunta' => $pergunta,
-            'resposta' => $resposta,
+            'question' => $question,
+            'answer' => $answer,
         ]);
     }
 }

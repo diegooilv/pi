@@ -86,6 +86,19 @@ $renderReport = static function (array $report, string $type) use ($escape, $ren
                     </a>
                 <?php endforeach; ?>
             </section>
+            <section class="dashboard-section" aria-labelledby="admin-ai-title">
+                <div class="dashboard-section__header">
+                    <h2 class="dashboard-section__title" id="admin-ai-title">Assistente de IA</h2>
+                    <span><?= $aiEnabled ? 'Ativa' : 'Desabilitada' ?></span>
+                </div>
+                <form action="/admin/ai" method="post">
+                    <input type="hidden" name="csrf" value="<?= $escape(CsrfService::token()) ?>">
+                    <input type="hidden" name="enabled" value="<?= $aiEnabled ? '0' : '1' ?>">
+                    <button class="admin-dashboard__action" type="submit">
+                        <?= $aiEnabled ? 'Desabilitar IA' : 'Habilitar IA' ?>
+                    </button>
+                </form>
+            </section>
         <?php elseif ($section === 'reports'): ?>
             <section class="dashboard-section" aria-labelledby="admin-post-reports">
                 <div class="dashboard-section__header">

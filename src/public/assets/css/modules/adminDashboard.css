@@ -32,6 +32,10 @@
     white-space: nowrap;
 }
 
+.dashboard-section__header {
+    margin-top: 1.5rem;
+}
+
 .admin-dashboard__overview {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

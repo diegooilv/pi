@@ -1,6 +1,8 @@
 <?php
 class RedisService
 {
+    private const AI_ENABLED_KEY = 'noesis:ai:enabled';
+
     private Redis $redis;
     public function __construct()
     {
@@ -44,6 +46,16 @@ class RedisService
     public function del($key)
     {
         $this->redis->del($key);
+    }
+
+    public function isAiEnabled(): bool
+    {
+        return $this->redis->get(self::AI_ENABLED_KEY) !== '0';
+    }
+
+    public function setAiEnabled(bool $enabled): bool
+    {
+        return $this->redis->set(self::AI_ENABLED_KEY, $enabled ? '1' : '0');
     }
 
     public function setReq($key, $ttl, $by = 1)

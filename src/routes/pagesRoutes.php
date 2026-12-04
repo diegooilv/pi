@@ -48,5 +48,6 @@ $router->get('/dashboard', [DashboardController::class, 'index']);
 $router->get('/admin', [DashboardController::class, 'admin']);
 $router->get('/admin/{section}', [DashboardController::class, 'adminSection']);
 $router->post('/admin/action', [DashboardController::class, 'adminAction']);
+$router->post('/admin/ai', [DashboardController::class, 'adminAiAction']);
 
 return $router;
